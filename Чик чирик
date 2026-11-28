@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Садовый центр Чик-Чирик: каталог растений с ценами">
+<title>Чик-Чирик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+:root {
+  --bg: #F1F4EC;
+  --surface: #FFFFFF;
+  --ink: #13241A;
+  --muted: #566559;
+  --line: #D8E0D2;
+  --soft: #E3EBDD;
+  --accent: #1B6B3A;
+  --accent-ink: #FFFFFF;
+  --hero: #10301F;
+  --hero-ink: #EEF4E9;
+  --hero-muted: #A9BFAF;
+  --wa: #25D366;
+  --wa-ink: #06260F;
+  --font-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1710;
+    --surface: #132119;
+    --ink: #E4EEE3;
+    --muted: #91A596;
+    --line: #223629;
+    --soft: #1B2E22;
+    --accent: #5ECB82;
+    --accent-ink: #06210F;
+    --hero: #143524;
+    --hero-ink: #EAF3E8;
+    --hero-muted: #9DB8A5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1710;
+  --surface: #132119;
+  --ink: #E4EEE3;
+  --muted: #91A596;
+  --line: #223629;
+  --soft: #1B2E22;
+  --accent: #5ECB82;
+  --accent-ink: #06210F;
+  --hero: #143524;
+  --hero-ink: #EAF3E8;
+  --hero-muted: #9DB8A5;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; max-width: 100%; }
+body {
+  overflow-x: clip;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 30;
+}
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.hero {
+  background: var(--hero);
+  color: var(--hero-ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-bottom: 32px;
+}
+.hero :focus-visible { outline-color: var(--hero-ink); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--hero-muted); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+.brand svg { width: 28px; height: 28px; flex: none; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 8vw, 5.2rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin: 18px 0 14px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.lede { max-width: 56ch; margin: 0; color: var(--hero-muted); font-size: 1.0625rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 8px 18px;
+  border-radius: 10px; border: 1.5px solid transparent;
+  text-decoration: none; font-weight: 600; cursor: pointer;
+  line-height: 1.2;
+}
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn small { display: block; font-weight: 500; font-size: .8rem; opacity: .8; }
+.btn-wa { background: var(--wa); color: var(--wa-ink); }
+.btn-ig { border-color: color-mix(in srgb, var(--hero-ink) 45%, transparent); color: var(--hero-ink); }
+.btn-ig:hover, .btn-wa:hover { filter: brightness(1.06); }
+.call {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  margin-top: 18px; color: var(--hero-muted); font-size: .95rem;
+}
+.call a { color: var(--hero-ink); font-weight: 600; text-underline-offset: 3px; }
+.copy {
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 35%, transparent);
+  background: transparent; color: var(--hero-ink);
+  border-radius: 8px; padding: 4px 10px; font-size: .8rem; cursor: pointer; min-height: 30px;
+}
+
+.toolbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-block: 10px;
+}
+.toolbar .wrap { display: flex; gap: 8px; }
+.search { position: relative; flex: 1; min-width: 0; }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%; min-height: 46px; padding: 8px 12px 8px 38px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px;
+}
+.search input::placeholder { color: var(--muted); }
+.sort {
+  min-height: 46px; padding: 8px 10px; background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 10px; max-width: 42%;
+}
+
+.filters { padding-block: 16px 6px; display: grid; gap: 14px; }
+.flabel { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 38px; padding: 6px 14px; border-radius: 999px;
+  background: var(--soft); border: 1.5px solid transparent; cursor: pointer; font-weight: 500;
+}
+.chip b { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .85em; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.chip[aria-pressed="true"] b { color: inherit; opacity: .8; }
+.pots { display: flex; flex-wrap: wrap; gap: 8px; }
+.hyd { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+.hp {
+  display: grid; justify-items: center; align-content: end; gap: 2px;
+  padding: 8px 6px 9px; border-radius: 10px; line-height: 1.15; cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--line); min-width: 0;
+}
+.hp svg { width: 40px; height: 40px; display: block; color: var(--accent); }
+.hp span { font-weight: 600; font-size: .85rem; }
+.hp em { font-style: normal; font-size: .72rem; color: var(--muted); }
+.hp strong { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; margin-top: 3px; }
+.hp[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.hp[aria-pressed="true"] svg, .hp[aria-pressed="true"] em { color: inherit; }
+.pot {
+  flex: none; display: grid; justify-items: center; align-content: end; gap: 2px;
+  min-width: 62px; padding: 6px 8px 7px; border-radius: 10px;
+  background: var(--soft); border: 1.5px solid transparent; cursor: pointer; line-height: 1.15;
+}
+.pot svg { width: 32px; height: 32px; display: block; }
+.pot span { font-weight: 600; font-size: .9rem; }
+.pot em { font-style: normal; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pot[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pot[aria-pressed="true"] em { color: inherit; opacity: .85; }
+
+.status { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 10px 8px; color: var(--muted); font-size: .9rem; }
+.status button { background: none; border: 0; color: var(--accent); font-weight: 600; cursor: pointer; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
+.status button[hidden] { display: none; }
+
+.group { margin-bottom: 22px; }
+.gh {
+  font-family: var(--font-display); font-weight: 600; font-size: 1rem;
+  margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px;
+}
+.gh span { font-family: var(--font-body); font-size: .85rem; color: var(--muted); font-weight: 500; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.row {
+  display: grid; gap: 10px 12px; padding: 14px 14px;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "info info" "pq add";
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.row:first-child { border-top: 0; }
+.info { grid-area: info; min-width: 0; }
+.nm { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.sub i { font-style: italic; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.tag { font-size: .78rem; padding: 2px 8px; border-radius: 6px; background: var(--soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tag.dim { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.links a { display: inline-flex; align-items: center; min-height: 32px; font-size: .85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.links a::after { content: "↗"; margin-left: 4px; text-decoration: none; display: inline-block; }
+.pq { grid-area: pq; min-width: 0; }
+.price { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price small { font-weight: 500; font-size: .75rem; color: var(--muted); margin-left: 2px; }
+.stock { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.add {
+  grid-area: add; min-height: 42px; padding: 6px 14px; border-radius: 10px; cursor: pointer;
+  background: transparent; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 600; white-space: nowrap;
+}
+.add[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.empty { padding: 28px 16px; text-align: center; color: var(--muted); }
+.empty a { color: var(--accent); font-weight: 600; }
+
+@media (min-width: 680px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 150px 132px;
+    grid-template-areas: "info pq add";
+    padding: 14px 18px; gap: 16px;
+  }
+  .pq { text-align: right; }
+  .add { justify-self: end; width: 100%; }
+  .hero { padding-bottom: 44px; }
+}
+
+.contacts { margin-top: 12px; padding-block: 36px 150px; border-top: 1px solid var(--line); }
+.contacts h2 { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 6px; font-weight: 600; }
+.contacts p.note { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
+.clist { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.cc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+.cc .l { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.cc .v { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cc .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cc .acts a, .cc .acts button {
+  min-height: 38px; padding: 6px 12px; border-radius: 8px; font-weight: 600; font-size: .9rem;
+  border: 1.5px solid var(--accent); color: var(--accent); background: transparent; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center;
+}
+.cc .acts a.fill { background: var(--accent); color: var(--accent-ink); }
+
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  background: var(--ink); color: var(--bg);
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar[hidden] { display: none; }
+.bar-in { max-width: 1040px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bar-sum { min-width: 0; font-weight: 600; line-height: 1.25; }
+.bar-sum small { display: block; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
+.bar button { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer; white-space: nowrap; }
+.sheet-back { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.5); }
+.sheet-back[hidden] { display: none; }
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%;
+  background: var(--surface); color: var(--ink);
+  border-radius: 16px 16px 0 0; display: flex; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.sheet-in { width: 100%; max-width: 640px; margin-inline: auto; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px max(16px, env(safe-area-inset-left, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); }
+.sheet-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; }
+.x { background: var(--soft); border: 0; border-radius: 10px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 1.2rem; }
+.olist { overflow-y: auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); margin: 0; list-style: none; flex: 1; min-height: 0; }
+.oi { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
+.oi .on { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+.oi .op { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.step { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; }
+.step button { width: 40px; height: 40px; background: var(--soft); border: 0; cursor: pointer; font-size: 1.2rem; }
+.step output { min-width: 40px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sheet-foot { padding: 12px max(16px, env(safe-area-inset-left, 0px)) 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.total { display: flex; justify-content: space-between; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sheet-foot .btn { justify-content: center; }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: center; min-height: 36px; }
+.hint { margin: 0; font-size: .8rem; color: var(--muted); text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip, .pot, .add, .btn { transition: background-color .15s, color .15s, filter .15s; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#3FA55E"/><path d="M7 21C7 12 12 7 21 7c0 9-5 14-14 14z" fill="#10301F"/><path d="M7 21L16 12" stroke="#3FA55E" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+      Садовый центр
+    </div>
+    <h1>Чик-Чирик</h1>
+    <p class="lede">Растения в контейнерах: гортензии, хвойные, кустарники, многолетники и плодовые деревья. Цены в тенге за 1 шт.</p>
+    <div class="cta">
+      <a class="btn btn-wa" id="waHero" href="https://wa.me/77029699003" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.9c.3-.4.9-.4 1.2.1l.8 1.4c.2.3.1.7-.1 1l-.5.6c.7 1.3 1.7 2.2 3 2.9l.7-.6c.3-.3.7-.3 1-.1l1.4.8c.4.3.5.9.1 1.3-.9 1-2.2 1.1-3.6.5-2.6-1.1-4.5-3.1-5.3-5.5-.3-.9 0-1.7.6-2.4z" fill="currentColor"/></svg>
+        <span>Написать в WhatsApp</span>
+      </a>
+      <a class="btn btn-ig" href="https://www.instagram.com/sadovyi_centr_chik_chirik/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+        <span>Instagram<small>@sadovyi_centr_chik_chirik</small></span>
+      </a>
+    </div>
+    <div class="call">
+      <span>Наличие уточняйте по телефону:</span>
+      <a href="tel:+77715410604">8 771 541 0604</a>
+      <button type="button" class="copy" data-copy="87715410604">Скопировать</button>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <label class="search" for="q">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Найти: гортензия, туя, Самарская Лидия…" autocomplete="off" aria-label="Поиск по каталогу">
+    </label>
+    <select id="sort" class="sort" aria-label="Сортировка">
+      <option value="def">Как в прайсе</option>
+      <option value="asc">Сначала дешевле</option>
+      <option value="desc">Сначала дороже</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="filters" aria-label="Фильтры">
+    <div>
+      <p class="flabel">Раздел</p>
+      <div class="chips" id="groups"></div>
+    </div>
+    <div>
+      <p class="flabel">Гортензии: цена по размеру горшка</p>
+      <div class="hyd" id="hyd"></div>
+    </div>
+    <div>
+      <p class="flabel">Размер контейнера, литры</p>
+      <div class="pots" id="pots"></div>
+    </div>
+  </section>
+
+  <div class="status">
+    <span id="count" aria-live="polite"></span>
+    <button type="button" id="reset" hidden>Сбросить фильтры</button>
+  </div>
+
+  <div id="list"></div>
+
+  <section class="contacts" id="contacts">
+    <h2>Как заказать</h2>
+    <p class="note">Выберите растения кнопкой «В заявку» и отправьте список в WhatsApp или напишите нам сами. Наличие уточняйте по телефону 8 771 541 0604.</p>
+    <div class="clist">
+      <div class="cc">
+        <span class="l">WhatsApp</span>
+        <span class="v">Чат с нами</span>
+        <div class="acts">
+          <a class="fill" id="waFoot" href="https://wa.me/77029699003" target="_blank" rel="noopener">Открыть чат</a>
+        </div>
+      </div>
+      <div class="cc">
+        <span class="l">Instagram</span>
+        <span class="v">@sadovyi_centr_chik_chirik</span>
+        <div class="acts">
+          <a class="fill" href="https://www.instagram.com/sadovyi_centr_chik_chirik/" target="_blank" rel="noopener">Открыть страницу</a>
+        </div>
+      </div>
+      <div class="cc">
+        <span class="l">Телефон и наличие</span>
+        <span class="v">8 771 541 0604</span>
+        <div class="acts">
+          <a class="fill" href="tel:+77715410604">Позвонить</a>
+          <button type="button" data-copy="87715410604">Скопировать</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="bar-sum"><span id="barN"></span><small id="barS"></small></div>
+    <button type="button" id="openSheet">Открыть заявку</button>
+  </div>
+</div>
+
+<div class="sheet-back" id="back" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="sheet-in">
+      <div class="sheet-head">
+        <h2 id="shT">Ваша заявка</h2>
+        <button type="button" class="x" id="closeSheet" aria-label="Закрыть">✕</button>
+      </div>
+      <ul class="olist" id="olist"></ul>
+      <div class="sheet-foot">
+        <div class="total"><span>Итого по прайсу</span><span id="total"></span></div>
+        <a class="btn btn-wa" id="send" href="https://wa.me/77029699003" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.1 14.4L2.5 21.5l4.7-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.9c.3-.4.9-.4 1.2.1l.8 1.4c.2.3.1.7-.1 1l-.5.6c.7 1.3 1.7 2.2 3 2.9l.7-.6c.3-.3.7-.3 1-.1l1.4.8c.4.3.5.9.1 1.3-.9 1-2.2 1.1-3.6.5-2.6-1.1-4.5-3.1-5.3-5.5-.3-.9 0-1.7.6-2.4z" fill="currentColor"/></svg>
+          <span>Отправить список в WhatsApp</span>
+        </a>
+        <p class="hint">Откроется чат с готовым сообщением. Наличие уточняйте по телефону 8 771 541 0604.</p>
+        <button type="button" class="link" id="clear">Очистить заявку</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"i":1,"g":"Кустарники","t":"Арония черноплодная","l":"Aronia melanocarpa","v":"","c":7.5,"h":"50–80 см","y":"2026","p":10000,"x":""},{"i":2,"g":"Многолетники","t":"Бадан гибридный","l":"Bergenia hybride","v":"Драгонфлай Сакура","c":3.0,"h":"","y":"2024","p":6000,"x":""},{"i":3,"g":"Кустарники","t":"Барбарис оттавский","l":"Berberis ottawensis","v":"Аурикома","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":4,"g":"Кустарники","t":"Барбарис оттавский","l":"Berberis ottawensis","v":"Сильвер Майлс","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":5,"g":"Кустарники","t":"Барбарис средний","l":"Berberis media","v":"Ред Джевел","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":6,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Арлекин","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":7,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Арлекин","c":60.0,"h":"60–80 см","y":"2026","p":50000,"x":""},{"i":8,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Грин Берд","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":9,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Дартс Ред Леди","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":10,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Еллоу Берд","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":11,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Оранж Айс","c":3.0,"h":"","y":"2025","p":12000,"x":""},{"i":12,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Ред Рокет","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":13,"g":"Кустарники","t":"Барбарис Тунберга","l":"Berberis thunbergii","v":"Фламинго","c":3.0,"h":"","y":"2025","p":12000,"x":""},{"i":14,"g":"Многолетники","t":"Барвинок малый","l":"Vinca minor","v":"Атропурпурея","c":3.0,"h":"","y":"2024","p":4000,"x":""},{"i":15,"g":"Многолетники","t":"Барвинок малый","l":"Vinca minor","v":"","c":3.0,"h":"","y":"2024","p":4000,"x":""},{"i":16,"g":"Деревья","t":"Береза повислая","l":"Betula pendula","v":"Юнги","c":15.0,"h":"280–300 см","y":"2026","p":70000,"x":""},{"i":17,"g":"Злаки и папоротники","t":"Вейник остроцветковый","l":"Calamagroatis acutiflora","v":"Карл Ферстер","c":3.0,"h":"","y":"2026","p":6000,"x":""},{"i":18,"g":"Многолетники","t":"Вербейник ландышевый","l":"Lysimachia clethroides","v":"","c":2.0,"h":"","y":"2026","p":4500,"x":""},{"i":19,"g":"Многолетники","t":"Вероника длиннолистная","l":"Veronica","v":"Шнееризин","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":20,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Айсикл","c":3.0,"h":"","y":"2026","p":5000,"x":""},{"i":21,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Альба","c":3.0,"h":"","y":"2026","p":5000,"x":""},{"i":22,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Нана Блаутеппич","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":23,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Роза Цверг","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":24,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Ротфучс","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":25,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"","c":3.0,"h":"","y":"2025","p":5000,"x":""},{"i":26,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Хайдекинд","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":27,"g":"Многолетники","t":"Вероника колосковая","l":"Veronica spicata","v":"Хайдекинд","c":3.0,"h":"","y":"2024","p":5000,"x":""},{"i":28,"g":"Многолетники","t":"Гвоздика бородатая (турецкая)","l":"Dianthus barbatus","v":"Барбарини микс","c":2.0,"h":"","y":"2026","p":4500,"x":""},{"i":29,"g":"Многолетники","t":"Гвоздика перистая","l":"Dianthus plumarius","v":"Розеус","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":30,"g":"Многолетники","t":"Гвоздика перистая","l":"Dianthus plumarius","v":"Соната","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":31,"g":"Многолетники","t":"Горец родственный","l":"Persicaria affine","v":"Кабоутер","c":3.0,"h":"","y":"2026","p":5500,"x":""},{"i":32,"g":"Хвойные","t":"Сосна горная","l":"","v":"","c":15,"h":"80–100 см","y":"","p":50000,"x":""},{"i":33,"g":"Хвойные","t":"Сосна горная","l":"","v":"","c":7.5,"h":"","y":"","p":40000,"x":""},{"i":34,"g":"Гортензии","t":"Гортензия крупнолистная","l":"Hydrangea macrophyllа","v":"Эклипс Фирст Эдишен","c":5.0,"h":"","y":"2025","p":25000,"x":""},{"i":35,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Бонфайер","c":5.0,"h":"","y":"2025","p":25000,"x":""},{"i":36,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Ванилла Фрейз","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":37,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Ванилла Фрейз","c":5.0,"h":"","y":"2026","p":15000,"x":""},{"i":38,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Ванилла Фрейз","c":35.0,"h":"","y":"2026","p":70000,"x":""},{"i":39,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Гарденлайт XS-Лайт","c":10.0,"h":"","y":"2026","p":30000,"x":""},{"i":40,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Гарденлайт Литтллайт","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":41,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Геркулес","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":42,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Кенди Лав","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":43,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Кенди Лав","c":10.0,"h":"","y":"2025","p":30000,"x":""},{"i":44,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Колорфул Коктейль","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":45,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Колорфул Коктейль","c":10.0,"h":"","y":"2025","p":30000,"x":""},{"i":46,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Меджикал Монблан","c":5.0,"h":"","y":"2026","p":20000,"x":""},{"i":47,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Меджикал Монблан","c":7.5,"h":"","y":"2026","p":25000,"x":""},{"i":48,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Меджикал Файер","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":49,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Меджикал Файер","c":5.0,"h":"","y":"2025","p":15000,"x":""},{"i":50,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Меджикал Файер","c":15.0,"h":"","y":"2025","p":40000,"x":""},{"i":51,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Мохито","c":35.0,"h":"","y":"2026","p":70000,"x":""},{"i":52,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Петит Стар","c":10.0,"h":"","y":"2026","p":30000,"x":""},{"i":53,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Пинк Промизе","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":54,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Пинк Промизе","c":5.0,"h":"","y":"2024","p":15000,"x":""},{"i":55,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Пинк Промизе","c":25.0,"h":"","y":"2025","p":70000,"x":""},{"i":56,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Пинк энд Роуз","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":57,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Пинк энд Роуз","c":5.0,"h":"","y":"2026","p":15000,"x":""},{"i":58,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Полар Бир","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":59,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Полар Бир","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":60,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Самарская Лидия","c":3.0,"h":"","y":"2024","p":12000,"x":""},{"i":61,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Самарская Лидия","c":5.0,"h":"","y":"2024","p":15000,"x":""},{"i":62,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Самарская Лидия","c":10.0,"h":"","y":"2024","p":30000,"x":""},{"i":63,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Самарская Лидия","c":10.0,"h":"","y":"2024","p":30000,"x":""},{"i":64,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Самарская Лидия","c":25.0,"h":"","y":"2024","p":70000,"x":""},{"i":65,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Самарская Лидия","c":35.0,"h":"","y":"2025","p":70000,"x":""},{"i":66,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Сандей Фрейз","c":35.0,"h":"","y":"2026","p":70000,"x":""},{"i":67,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Строберри Блоссом","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":68,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Строберри Блоссом","c":25.0,"h":"","y":"2024","p":50000,"x":""},{"i":69,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Строберри Блоссом","c":35.0,"h":"","y":"2026","p":70000,"x":""},{"i":70,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Фантом","c":5.0,"h":"","y":"2026","p":15000,"x":""},{"i":71,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Фантом","c":25.0,"h":"","y":"2026","p":70000,"x":""},{"i":72,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Фрейз Мельба","c":3.0,"h":"","y":"2026","p":10000,"x":""},{"i":73,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Фрейз Мельба","c":15.0,"h":"","y":"2025","p":40000,"x":""},{"i":74,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Фрейз Мельба","c":25.0,"h":"","y":"2025","p":70000,"x":""},{"i":75,"g":"Гортензии","t":"Гортензия метельчатая","l":"Hydrangea paniculata","v":"Шугар Раш","c":5.0,"h":"","y":"2025","p":15000,"x":""},{"i":76,"g":"Кустарники","t":"Дерен белый","l":"Cornus alba","v":"Гоучаулти","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":77,"g":"Кустарники","t":"Дерен белый","l":"Cornus alba","v":"Миракл","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":78,"g":"Кустарники","t":"Дерен белый","l":"Cornus alba","v":"Элегантиссима","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":79,"g":"Хвойные","t":"Ель голубая","l":"","v":"Глаука, маленькая","c":3,"h":"","y":"","p":15000,"x":""},{"i":80,"g":"Кустарники","t":"Ива цельнолистная","l":"Salix integra","v":"Пендула","c":5.0,"h":"штамб 140 см","y":"2025","p":30000,"x":""},{"i":81,"g":"Кустарники","t":"Ива цельнолистная","l":"Salix integra","v":"Хакуро-нишики","c":7.5,"h":"","y":"2025","p":10000,"x":""},{"i":82,"g":"Кустарники","t":"Ирга Ламарка","l":"Amelanchier lamarckii","v":"","c":18.0,"h":"от 125 см","y":"2026","p":130000,"x":""},{"i":83,"g":"Кустарники","t":"Калина обыкновенная","l":"Viburnum opulus","v":"Розеум","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":84,"g":"Кустарники","t":"Кизильник блестящий","l":"Cotoneaster lucidus","v":"","c":3.0,"h":"","y":"2026","p":4000,"x":""},{"i":85,"g":"Деревья","t":"Клен остролистный","l":"Acer platanoides","v":"Глобозум","c":20.0,"h":"штамб 120 см","y":"2026","p":150000,"x":""},{"i":86,"g":"Деревья","t":"Клен серебристый","l":"Acer saccharinum","v":"","c":20.0,"h":"250–300 см","y":"2026","p":60000,"x":""},{"i":87,"g":"Деревья","t":"Клен татарский","l":"Acer tataricum","v":"Гиннала","c":15.0,"h":"100–150 см","y":"2026","p":25000,"x":""},{"i":88,"g":"Многолетники","t":"Котовник фассена","l":"Nepeta Faassenii","v":"Альба","c":2.0,"h":"","y":"2026","p":5500,"x":""},{"i":89,"g":"Многолетники","t":"Котовник фассена","l":"Nepeta Faassenii","v":"Сикс Хиллз Гиант","c":2.0,"h":"","y":"2026","p":5500,"x":""},{"i":90,"g":"Многолетники","t":"Котовник фассена","l":"Nepeta Faassenii","v":"Сикс Хиллз Гиант","c":3.0,"h":"","y":"2024","p":5500,"x":""},{"i":91,"g":"Многолетники","t":"Котовник фассена","l":"Nepeta Faassenii","v":"Уолкерс Лоу","c":3.0,"h":"","y":"2024","p":5500,"x":""},{"i":92,"g":"Многолетники","t":"Лаванда узколистная","l":"Lavandula angustifolia","v":"Хидкоте Вайт","c":3.0,"h":"","y":"2024","p":5000,"x":""},{"i":93,"g":"Кустарники","t":"Лапчатка кустарниковая","l":"Potentilla fruticosa","v":"Голдфингер","c":3.0,"h":"","y":"2024","p":5000,"x":""},{"i":94,"g":"Кустарники","t":"Лапчатка кустарниковая","l":"Potentilla fruticosa","v":"Мармелад","c":3.0,"h":"","y":"2024","p":5000,"x":""},{"i":95,"g":"Кустарники","t":"Лапчатка кустарниковая","l":"Potentilla fruticosa","v":"Мармелад","c":3.0,"h":"","y":"2025","p":5000,"x":""},{"i":96,"g":"Кустарники","t":"Лапчатка кустарниковая","l":"Potentilla fruticosa","v":"Сноуфлейк","c":3.0,"h":"","y":"2025","p":5000,"x":""},{"i":97,"g":"Многолетники","t":"Лиатрис колосковый","l":"Liatris spicata","v":"Альба","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":98,"g":"Многолетники","t":"Лиатрис колосковый","l":"Liatris spicata","v":"Кобольт","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":99,"g":"Многолетники","t":"Лук декоративный","l":"Allium","v":"Серендипити","c":2.0,"h":"","y":"2026","p":5500,"x":""},{"i":100,"g":"Многолетники","t":"Мак восточный","l":"Papaver orientale","v":"Оранж Глоу","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":101,"g":"Многолетники","t":"Мак восточный","l":"Papaver orientale","v":"Харлем","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":102,"g":"Хвойные","t":"Можжевельник виргинский","l":"Juniperus virginiana","v":"Хетц","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":103,"g":"Хвойные","t":"Можжевельник виргинский","l":"Juniperus virginiana","v":"Хетц","c":7.5,"h":"","y":"2025","p":25000,"x":""},{"i":104,"g":"Хвойные","t":"Можжевельник горизонтальный","l":"Juniperus horisontalis","v":"Блю Чип","c":2.0,"h":"","y":"2026","p":10000,"x":""},{"i":105,"g":"Хвойные","t":"Можжевельник казацкий","l":"Juniperus sabina","v":"Тамарисцифолия","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":106,"g":"Хвойные","t":"Можжевельник обыкновенный","l":"Juniperus communis","v":"Репанда","c":2.0,"h":"","y":"2026","p":10000,"x":""},{"i":107,"g":"Хвойные","t":"Можжевельник скальный","l":"","v":"","c":0,"h":"170–200 см","y":"","p":90000,"x":""},{"i":108,"g":"Хвойные","t":"Можжевельник средний","l":"Juniperus media","v":"Голд Стар","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":109,"g":"Хвойные","t":"Можжевельник средний","l":"Juniperus media","v":"Олд Голд","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":110,"g":"Хвойные","t":"Можжевельник средний","l":"Juniperus media","v":"Пфитцериана Глаука","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":111,"g":"Хвойные","t":"Можжевельник средний","l":"Juniperus media","v":"Пфитцериана Компакта","c":5.0,"h":"30–40 см","y":"2026","p":25000,"x":""},{"i":112,"g":"Хвойные","t":"Можжевельник чешуйчатый","l":"Juniperus sguamata","v":"Блю Карпет","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":113,"g":"Хвойные","t":"Можжевельник чешуйчатый","l":"Juniperus sguamata","v":"Блю Стар","c":7.5,"h":"30–40 см","y":"2026","p":30000,"x":""},{"i":114,"g":"Злаки и папоротники","t":"Молиния голубая","l":"Molinia caerulea","v":"Эдит Дадзус","c":3.0,"h":"","y":"2026","p":6000,"x":""},{"i":115,"g":"Многолетники","t":"Морозник восточный (Нelleborus orientalis) Дабл Эллен Перпл","l":"","v":"","c":2.0,"h":"","y":"2026","p":5500,"x":""},{"i":116,"g":"Многолетники","t":"Мята","l":"Mentha","v":"ананасная Вариегата","c":2.0,"h":"","y":"2026","p":4500,"x":""},{"i":117,"g":"Злаки и папоротники","t":"Овсяница сизая","l":"Festuca cinerea","v":"Варна","c":3.0,"h":"","y":"2026","p":5500,"x":""},{"i":118,"g":"Злаки и папоротники","t":"Овсяница сизая","l":"Festuca cinerea","v":"Фредди","c":3.0,"h":"","y":"2026","p":5500,"x":""},{"i":119,"g":"Многолетники","t":"Очиток","l":"Sedum","v":"Матрона","c":2.0,"h":"","y":"2026","p":5500,"x":""},{"i":120,"g":"Многолетники","t":"Очиток гибридный","l":"Sedum hybride","v":"Пурпл Эмперор","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":121,"g":"Многолетники","t":"Песчанка горная","l":"Arenaria montana","v":"","c":2.0,"h":"","y":"2026","p":4500,"x":""},{"i":122,"g":"Многолетники","t":"Платикодон крупноцветковый","l":"Platycodon grandiflorus","v":"Фуджи Вайт","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":123,"g":"Плодовые","t":"Плодовые деревья в контейнере","l":"","v":"","c":0,"h":"","y":"2026","p":10000,"x":""},{"i":124,"g":"Многолетники","t":"Примула мелкозубчатая","l":"Primula denticulata","v":"Вайт","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":125,"g":"Злаки и папоротники","t":"Просо прутьевидное","l":"Panicum virgatum","v":"","c":3.0,"h":"","y":"2026","p":5000,"x":""},{"i":126,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Дартс Голд","c":3.0,"h":"","y":"2024","p":7000,"x":""},{"i":127,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Дартс Голд","c":3.0,"h":"","y":"2025","p":7000,"x":""},{"i":128,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Диабло","c":3.0,"h":"","y":"2025","p":7000,"x":""},{"i":129,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Диабло де Ор","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":130,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Литтл Ангел","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":131,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Лютеус","c":7.5,"h":"","y":"2024","p":15000,"x":""},{"i":132,"g":"Кустарники","t":"Пузыреплодник калинолистный","l":"Physocarpus opulifolius","v":"Ред Барон","c":7.5,"h":"","y":"2024","p":15000,"x":""},{"i":133,"g":"Кустарники","t":"Роза Ругоза","l":"Rosa rugosa","v":"Purple Roadrunner","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":134,"g":"Кустарники","t":"Роза Ругоза","l":"Rosa rugosa","v":"Romantic Roadrunner","c":3.0,"h":"","y":"2024","p":10000,"x":""},{"i":135,"g":"Кустарники","t":"Роза Ругоза","l":"Rosa rugosa","v":"Romantic Roadrunner","c":5.0,"h":"","y":"2025","p":10000,"x":""},{"i":136,"g":"Кустарники","t":"Сирень венгерская","l":"Syringa josikata","v":"","c":3.0,"h":"","y":"2023","p":7000,"x":""},{"i":137,"g":"Кустарники","t":"Сирень венгерская","l":"Syringa josikata","v":"","c":3.0,"h":"","y":"2024","p":7000,"x":""},{"i":138,"g":"Кустарники","t":"Снежноягодник","l":"Symphoricarpos chenaultii","v":"Симфони","c":3.0,"h":"","y":"2025","p":7000,"x":"бел 399, роз 274"},{"i":139,"g":"Кустарники","t":"Спирея ниппонская","l":"Spiraea nipponica","v":"Сноумаунд","c":3.0,"h":"","y":"2025","p":7000,"x":""},{"i":140,"g":"Кустарники","t":"Спирея сливолистная","l":"Spiraea prunifolia","v":"Голдфайер","c":3.0,"h":"","y":"2025","p":7000,"x":""},{"i":141,"g":"Злаки и папоротники","t":"Страусник восточный","l":"Matteuccia orientalis","v":"","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":142,"g":"Злаки и папоротники","t":"Страусник обыкновенный","l":"Matteuccia struthiopteris","v":"","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":143,"g":"Многолетники","t":"Тимьян ползучий","l":"Thymus serpyllum","v":"","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":144,"g":"Многолетники","t":"Тимьян ранний","l":"Thymus praecox","v":"","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":145,"g":"Хвойные","t":"Туя западная","l":"Thuja occidentalis","v":"Даника","c":3.0,"h":"","y":"2025","p":10000,"x":""},{"i":146,"g":"Хвойные","t":"Туя западная","l":"Thuja occidentalis","v":"Даника","c":5.0,"h":"25–30 см","y":"2026","p":25000,"x":""},{"i":147,"g":"Хвойные","t":"Туя западная","l":"Thuja occidentalis","v":"Смарагд Спираль","c":18.0,"h":"100–120 см","y":"2025","p":80000,"x":""},{"i":148,"g":"Хвойные","t":"Туя западная","l":"Thuja occidentalis","v":"Смарагд Спираль","c":25.0,"h":"140–160 см","y":"2025","p":120000,"x":""},{"i":149,"g":"Хвойные","t":"Туя Смарагд","l":"","v":"","c":0,"h":"160–180 см","y":"","p":40000,"x":""},{"i":150,"g":"Многолетники","t":"Флокс Дугласа","l":"Phlox douglasii","v":"Вайт Адмирал","c":3.0,"h":"","y":"2024","p":4000,"x":""},{"i":151,"g":"Многолетники","t":"Флокс метельчатый","l":"Phlox paniculata","v":"Бриджит Айс","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":152,"g":"Многолетники","t":"Флокс метельчатый","l":"Phlox paniculata","v":"Вайт Спарр","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":153,"g":"Многолетники","t":"Флокс метельчатый","l":"Phlox paniculata","v":"Старфайер","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":154,"g":"Многолетники","t":"Флокс метельчатый","l":"Phlox paniculata","v":"Успех","c":2.0,"h":"","y":"2026","p":4000,"x":""},{"i":155,"g":"Многолетники","t":"Флокс метельчатый","l":"Phlox paniculata","v":"Юник Оранж","c":2.0,"h":"","y":"2026","p":4500,"x":""},{"i":156,"g":"Многолетники","t":"Флокс метельчатый","l":"Phlox paniculata","v":"Юник Тренди","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":157,"g":"Многолетники","t":"Флокс шиловидный","l":"Phlox douglasii","v":"","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":158,"g":"Многолетники","t":"Хоста","l":"Hosta","v":"Блю Ангел","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":159,"g":"Многолетники","t":"Хоста","l":"Hosta","v":"Оранж Мармелад","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":160,"g":"Деревья","t":"Черемуха обыкновенная","l":"Prunus padus","v":"Розовое Облако","c":5.0,"h":"","y":"2025","p":15000,"x":""},{"i":161,"g":"Кустарники","t":"Чубушник","l":"Philadelphus","v":"Бялы Казел","c":3.0,"h":"","y":"2023","p":7000,"x":""},{"i":162,"g":"Кустарники","t":"Чубушник","l":"Philadelphus","v":"Мон Бланк","c":3.0,"h":"","y":"2025","p":7000,"x":""},{"i":163,"g":"Многолетники","t":"Шалфей дубравный","l":"Salvia nemerosa","v":"Роуз Квин","c":2.0,"h":"","y":"2026","p":5500,"x":""},{"i":164,"g":"Многолетники","t":"Шалфей дубравный","l":"Salvia nemerosa","v":"Шнеехугель","c":2.0,"h":"","y":"2026","p":6000,"x":""},{"i":165,"g":"Злаки и папоротники","t":"Щитовник родственный","l":"Dryopteris affinis","v":"Кристата зе Кинг","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":166,"g":"Злаки и папоротники","t":"Щучка дернистая","l":"Deschampsia cespitosa","v":"Бронзешлеер","c":3.0,"h":"","y":"2026","p":5500,"x":""},{"i":167,"g":"Многолетники","t":"Эхинацея пурпурная","l":"Echinacea purpurea","v":"Дабл Деккер","c":2.0,"h":"","y":"2026","p":5000,"x":""},{"i":168,"g":"Многолетники","t":"Эхинацея пурпурная","l":"Echinacea purpurea","v":"Магнус","c":3.0,"h":"","y":"2024","p":4000,"x":""},{"i":169,"g":"Многолетники","t":"Эхинацея пурпурная","l":"Echinacea purpurea","v":"Эксцентрик Еллоу","c":3.0,"h":"","y":"2026","p":7000,"x":""},{"i":170,"g":"Плодовые","t":"Яблоня","l":"Malus","v":"Роял Бьюти","c":35.0,"h":"200–250 см","y":"2026","p":50000,"x":""},{"i":171,"g":"Плодовые","t":"Яблоня","l":"Malus","v":"Роялти","c":20.0,"h":"200–250 см","y":"2026","p":90000,"x":""},{"i":172,"g":"Плодовые","t":"Яблоня","l":"","v":"Бельфлер-китайка (позднеосенний сорт)","c":7.5,"h":"","y":"2025","p":15000,"x":""},{"i":173,"g":"Плодовые","t":"Яблоня","l":"","v":"Дерево-Сад (Лобо - Антоновка)","c":5.0,"h":"","y":"2024","p":20000,"x":""},{"i":174,"g":"Плодовые","t":"Яблоня","l":"","v":"красномясая Красная Вертмана (позднеосенний сорт)","c":3.0,"h":"","y":"2025","p":15000,"x":""},{"i":175,"g":"Плодовые","t":"Яблоня","l":"","v":"красномясая Редлав Сиера (осенний сорт)","c":20.0,"h":"","y":"2025","p":25000,"x":""},{"i":176,"g":"Плодовые","t":"Яблоня","l":"","v":"красномясая Эдерман (осенний сорт)","c":7.5,"h":"","y":"2025","p":20000,"x":""},{"i":177,"g":"Плодовые","t":"Яблоня","l":"","v":"Лигол (зимний сорт)","c":7.5,"h":"","y":"2022","p":15000,"x":""},{"i":178,"g":"Плодовые","t":"Яблоня","l":"","v":"Рождественское (зимний сорт)","c":5.0,"h":"","y":"2024","p":15000,"x":""},{"i":179,"g":"Плодовые","t":"Яблоня","l":"","v":"Рождественское (зимний сорт)","c":7.5,"h":"","y":"2025","p":15000,"x":""},{"i":180,"g":"Плодовые","t":"Яблоня","l":"","v":"Штрейфлинг (осенний сорт)","c":5.0,"h":"","y":"2024","p":15000,"x":""}];
+const WA = '77029699003';
+const GROUP_ORDER = ['Гортензии','Кустарники','Хвойные','Деревья','Плодовые','Многолетники','Злаки и папоротники'];
+const $ = id => document.getElementById(id);
+const norm = s => String(s).toLowerCase().replace(/ё/g, 'е');
+const money = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+const cfmt = c => String(c).replace('.', ',');
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const HYD = { 3: 10000, 5: 15000, 7.5: 25000, 10: 35000, 15: 45000, 25: 55000, 35: 70000 };
+
+ITEMS.forEach(it => {
+  it.v = cap(it.v);
+  if (it.g === 'Гортензии' && HYD[it.c]) it.p = HYD[it.c];
+  it.key = norm([it.t, it.v, it.l, it.c ? 'с' + cfmt(it.c) : '', it.h, it.x].join(' '));
+  it.label = it.t + (it.v ? ' ' + it.v : '') + (it.c ? ' С' + cfmt(it.c) : '');
+});
+const byId = new Map(ITEMS.map(it => [it.i, it]));
+
+const state = { q: '', group: 'all', cont: null, sort: 'def' };
+let order = {};
+try {
+  const saved = JSON.parse(localStorage.getItem('chik-order') || '{}');
+  Object.keys(saved).forEach(k => { if (byId.has(+k) && saved[k] > 0) order[k] = saved[k]; });
+} catch (e) { order = {}; }
+function saveOrder() { try { localStorage.setItem('chik-order', JSON.stringify(order)); } catch (e) {} }
+
+function matches(it, skip) {
+  if (state.q) {
+    const toks = norm(state.q).split(/\s+/).filter(Boolean);
+    if (!toks.every(t => it.key.includes(t))) return false;
+  }
+  if (skip !== 'group' && state.group !== 'all' && it.g !== state.group) return false;
+  if (skip !== 'cont' && state.cont !== null && it.c !== state.cont) return false;
+  return true;
+}
+
+function potSvg(vol) {
+  const r = Math.cbrt(vol / 60);
+  const h = 8 + 22 * r, w = Math.min(28, h * 0.95), bw = w * 0.72;
+  const x = 16 - w / 2, y = 31 - h;
+  return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'h' + w.toFixed(1) + 'l' + (-(w - bw) / 2).toFixed(1) + ' ' + h.toFixed(1) + 'h' + (-bw).toFixed(1) + 'z" fill="currentColor"/></svg>';
+}
+
+function renderFilters() {
+  const gCount = {}, cCount = {};
+  ITEMS.forEach(it => {
+    if (matches(it, 'group')) gCount[it.g] = (gCount[it.g] || 0) + 1;
+    if (matches(it, 'cont') && it.c) cCount[it.c] = (cCount[it.c] || 0) + 1;
+  });
+  const total = Object.values(gCount).reduce((a, b) => a + b, 0);
+  let g = '<button type="button" class="chip" data-g="all" aria-pressed="' + (state.group === 'all') + '">Все <b>' + total + '</b></button>';
+  GROUP_ORDER.forEach(name => {
+    g += '<button type="button" class="chip" data-g="' + name + '" aria-pressed="' + (state.group === name) + '">' + name + ' <b>' + (gCount[name] || 0) + '</b></button>';
+  });
+  $('groups').innerHTML = g;
+
+  const sizes = [...new Set(ITEMS.map(it => it.c).filter(Boolean))].sort((a, b) => a - b);
+  $('pots').innerHTML = sizes.map(c =>
+    '<button type="button" class="pot" data-c="' + c + '" aria-pressed="' + (state.cont === c) + '" aria-label="Контейнер С' + cfmt(c) + ', ' + cfmt(c) + ' л">' +
+    potSvg(c) + '<span>С' + cfmt(c) + '</span><em>' + (cCount[c] || 0) + ' поз.</em></button>'
+  ).join('');
+
+  $('hyd').innerHTML = Object.keys(HYD).map(Number).map(c =>
+    '<button type="button" class="hp" data-hc="' + c + '" aria-pressed="' + (state.group === 'Гортензии' && state.cont === c) + '" aria-label="Гортензия в горшке С' + cfmt(c) + ', ' + money(HYD[c]) + '">' +
+    potSvg(c) + '<span>С' + cfmt(c) + '</span><em>' + cfmt(c) + ' л</em><strong>' + money(HYD[c]) + '</strong></button>'
+  ).join('');
+}
+
+function rowHtml(it) {
+  const title = it.v || it.t;
+  const subParts = [];
+  if (it.v) subParts.push(it.t);
+  if (it.l) subParts.push('<i>' + it.l + '</i>');
+  const tags = [];
+  if (it.c) tags.push('<li class="tag">С' + cfmt(it.c) + ' · ' + cfmt(it.c) + ' л</li>');
+  if (it.h) tags.push('<li class="tag">' + it.h + '</li>');
+  if (it.x) tags.push('<li class="tag dim">' + it.x + '</li>');
+  if (it.y) tags.push('<li class="tag dim" title="Год из прайса">' + it.y + '</li>');
+  const inOrder = !!order[it.i];
+  let links = '';
+  if (it.i !== 123) {
+    const q = [it.t, it.v.replace(/\(.*?\)/g, ''), it.l].join(' ').replace(/\s+/g, ' ').trim();
+    const img = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q + ' взрослое растение');
+    const inf = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' описание характеристики');
+    links = '<div class="links"><a href="' + img + '" target="_blank" rel="noopener">Фото взрослого растения</a>' +
+      '<a href="' + inf + '" target="_blank" rel="noopener">Характеристики</a></div>';
+  }
+  return '<article class="row">' +
+    '<div class="info"><h3 class="nm">' + title + '</h3>' +
+    (subParts.length ? '<p class="sub">' + subParts.join(' · ') + '</p>' : '') +
+    (tags.length ? '<ul class="tags">' + tags.join('') + '</ul>' : '') + links + '</div>' +
+    '<div class="pq"><div class="price">' + money(it.p) + '<small>/ шт</small></div>' +
+    '</div>' +
+    '<button type="button" class="add" data-add="' + it.i + '" aria-pressed="' + inOrder + '">' + (inOrder ? '✓ В заявке' : '+ В заявку') + '</button>' +
+    '</article>';
+}
+
+function renderList() {
+  let items = ITEMS.filter(it => matches(it));
+  const flat = state.sort !== 'def';
+  if (state.sort === 'asc') items.sort((a, b) => a.p - b.p || a.i - b.i);
+  else if (state.sort === 'desc') items.sort((a, b) => b.p - a.p || a.i - b.i);
+  else if (state.sort === 'name') items.sort((a, b) => (a.t + a.v).localeCompare(b.t + b.v, 'ru'));
+
+  let html = '';
+  if (!items.length) {
+    html = '<div class="panel"><div class="empty">Ничего не нашлось. Попробуйте другое слово или <a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">напишите в WhatsApp</a>, подскажем.</div></div>';
+  } else if (flat) {
+    html = '<div class="group"><div class="panel">' + items.map(rowHtml).join('') + '</div></div>';
+  } else {
+    GROUP_ORDER.forEach(name => {
+      const part = items.filter(it => it.g === name);
+      if (!part.length) return;
+      html += '<section class="group"><h2 class="gh">' + name + '<span>' + part.length + '</span></h2><div class="panel">' + part.map(rowHtml).join('') + '</div></section>';
+    });
+  }
+  $('list').innerHTML = html;
+  $('count').textContent = 'Показано ' + items.length + ' из ' + ITEMS.length;
+  $('reset').hidden = !(state.q || state.group !== 'all' || state.cont !== null || state.sort !== 'def');
+}
+
+function renderOrder() {
+  const ids = Object.keys(order).map(Number).filter(id => byId.has(id));
+  const n = ids.length;
+  let sum = 0, pcs = 0;
+  ids.forEach(id => { sum += byId.get(id).p * order[id]; pcs += order[id]; });
+  $('bar').hidden = n === 0;
+  $('barN').textContent = 'В заявке: ' + n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'позиция' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'позиции' : 'позиций'));
+  $('barS').textContent = pcs + ' шт · ' + money(sum);
+  $('total').textContent = money(sum);
+  $('olist').innerHTML = ids.map(id => {
+    const it = byId.get(id), q = order[id];
+    return '<li class="oi"><div><div class="on">' + it.label + '</div><div class="op">' + money(it.p) + ' × ' + q + ' = ' + money(it.p * q) + '</div></div>' +
+      '<div class="step"><button type="button" data-dec="' + id + '" aria-label="Меньше">−</button><output>' + q + '</output><button type="button" data-inc="' + id + '" aria-label="Больше">+</button></div></li>';
+  }).join('');
+  let msg = 'Здравствуйте! Хочу заказать:\n';
+  ids.forEach((id, k) => { const it = byId.get(id); msg += (k + 1) + '. ' + it.label + ' — ' + order[id] + ' шт × ' + money(it.p).replace(/ /g, ' ') + '\n'; });
+  msg += 'Итого по прайсу: ' + money(sum).replace(/ /g, ' ') + '.';
+  $('send').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  if (!n) closeSheet();
+}
+
+function setQty(id, q) {
+  const it = byId.get(id);
+  const max = 9999;
+  q = Math.max(0, Math.min(q, max));
+  if (q) order[id] = q; else delete order[id];
+  saveOrder();
+}
+function refreshAddButtons() {
+  document.querySelectorAll('.add').forEach(b => {
+    const on = !!order[b.dataset.add];
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? '✓ В заявке' : '+ В заявку';
+  });
+}
+function openSheet() { $('back').hidden = false; $('closeSheet').focus(); }
+function closeSheet() { $('back').hidden = true; }
+
+function flash(btn) {
+  const old = btn.textContent;
+  btn.textContent = 'Скопировано';
+  setTimeout(() => { btn.textContent = old; }, 1400);
+}
+function copyText(text, btn) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); flash(btn); } catch (e) {}
+    document.body.removeChild(ta);
+  };
+  try {
+    navigator.clipboard.writeText(text).then(() => flash(btn)).catch(fallback);
+  } catch (e) { fallback(); }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.copy) return copyText(t.dataset.copy, t);
+  if (t.dataset.hc) {
+    const c = parseFloat(t.dataset.hc);
+    if (state.group === 'Гортензии' && state.cont === c) { state.cont = null; }
+    else { state.group = 'Гортензии'; state.cont = c; }
+    renderFilters(); renderList(); return;
+  }
+  if (t.dataset.g) { state.group = t.dataset.g; renderFilters(); renderList(); return; }
+  if (t.dataset.c) { const c = parseFloat(t.dataset.c); state.cont = state.cont === c ? null : c; renderFilters(); renderList(); return; }
+  if (t.dataset.add) { const id = +t.dataset.add; setQty(id, order[id] ? 0 : 1); refreshAddButtons(); renderOrder(); return; }
+  if (t.dataset.inc) { const id = +t.dataset.inc; setQty(id, (order[id] || 0) + 1); refreshAddButtons(); renderOrder(); return; }
+  if (t.dataset.dec) { const id = +t.dataset.dec; setQty(id, (order[id] || 0) - 1); refreshAddButtons(); renderOrder(); return; }
+});
+$('q').addEventListener('input', e => { state.q = e.target.value.trim(); renderFilters(); renderList(); });
+$('sort').addEventListener('change', e => { state.sort = e.target.value; renderList(); });
+$('reset').addEventListener('click', () => {
+  state.q = ''; state.group = 'all'; state.cont = null; state.sort = 'def';
+  $('q').value = ''; $('sort').value = 'def';
+  renderFilters(); renderList();
+});
+$('openSheet').addEventListener('click', openSheet);
+$('closeSheet').addEventListener('click', closeSheet);
+$('back').addEventListener('click', e => { if (e.target === $('back')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+$('clear').addEventListener('click', () => { order = {}; saveOrder(); refreshAddButtons(); renderOrder(); });
+
+const greet = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Здравствуйте! Пишу с сайта Чик-Чирик.');
+$('waHero').href = greet; $('waFoot').href = greet;
+
+renderFilters(); renderList(); renderOrder();
+</script>
+</body>
+</html>
